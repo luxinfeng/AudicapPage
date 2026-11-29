@@ -23,6 +23,38 @@ const nonIndexablePaths = new Set([
   '/success.html'
 ]);
 
+const requiredPageSnippets = new Map([
+  ['docs/checkout.html', [
+    'https://cdn.paddle.com/paddle/v2/paddle.js',
+    'Paddle.Initialize',
+    'Paddle.Checkout.open',
+    'URLSearchParams'
+  ]],
+  ['docs/success.html', [
+    'transaction-id',
+    'credits-amount',
+    'amount-paid',
+    'purchase-date',
+    'URLSearchParams'
+  ]],
+  ['docs/share.html', [
+    '/v1/share/',
+    'loadShare',
+    'copyText'
+  ]],
+  ['docs/404.html', [
+    'id="main-content"',
+    '/v1/share/',
+    'pending_referral_code',
+    'showReferralLanding',
+    'showNotFound'
+  ]]
+]);
+
+const forbiddenPageSnippets = new Map([
+  ['docs/404.html', ['Content will be injected by JavaScript']]
+]);
+
 function listHtmlFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = resolve(directory, entry.name);
@@ -107,6 +139,24 @@ for (const file of htmlFiles) {
 
   if (html.includes('http://audicap.work')) {
     failures.push(`${relative('.', file)}: contains non-HTTPS audicap.work URL`);
+  }
+}
+
+for (const [file, snippets] of requiredPageSnippets) {
+  const html = readFileSync(resolve(file), 'utf8');
+  for (const snippet of snippets) {
+    if (!html.includes(snippet)) {
+      failures.push(`${file}: missing required functional snippet "${snippet}"`);
+    }
+  }
+}
+
+for (const [file, snippets] of forbiddenPageSnippets) {
+  const html = readFileSync(resolve(file), 'utf8');
+  for (const snippet of snippets) {
+    if (html.includes(snippet)) {
+      failures.push(`${file}: contains forbidden placeholder snippet "${snippet}"`);
+    }
   }
 }
 
