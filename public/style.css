@@ -4103,29 +4103,43 @@ footer a:hover {
   text-align: right;
 }
 
-.home-page .real-plugin-preview {
+.home-page .lecture-player {
+  position: relative;
   width: 100%;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #112032;
+  box-shadow: 0 20px 50px rgba(16, 24, 40, 0.16);
 }
 
-.home-page .real-plugin-preview iframe {
+.home-page .lecture-player video {
   display: block;
   width: 100%;
-  aspect-ratio: 600 / 860;
-  border: 1px solid #d1d5db;
-  border-radius: 16px;
-  background: #f5f7fa;
-  box-shadow: 0 28px 70px rgba(16, 24, 40, 0.16);
-  pointer-events: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  scroll-margin-top: 5rem;
 }
 
-@media (max-width: 720px) {
-  .home-page .real-plugin-preview iframe {
-    aspect-ratio: 400 / 1080;
-  }
+.home-page .demo-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 32px;
+  background: #102238;
+  color: white;
+  font: 600 0.95rem var(--display);
+  cursor: pointer;
 }
+
+.home-page .demo-play[hidden] { display: none; }
+.home-page .demo-play:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 
 .home-page .signal-grid > div {
   min-height: 112px;
@@ -4302,7 +4316,13 @@ footer a:hover {
   .home-page .hero-layout {
     padding-top: 55px;
     padding-bottom: 60px;
+    row-gap: 0;
   }
+
+  .home-page .hero-copy { display: contents; }
+  .home-page .product-stage { padding: 0 0 24px; }
+  .home-page .hero-assurance,
+  .home-page .hero-platforms { order: 1; }
 
   .home-page .hero h1 {
     font-size: clamp(3rem, 13vw, 3.9rem);

@@ -74,7 +74,7 @@ import Layout from '../layouts/Layout.astro';
         <p class="hero-lede">Audicap captures course and training audio playing in Chrome, turns it into a live transcript, and keeps it ready for notes, review, and export.</p>
         <div class="hero-actions">
           <a href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=home_professional_learning" class="btn btn-primary">Add to Chrome — free <span aria-hidden="true">→</span></a>
-          <a href="#workflow" class="text-link">See how it works <span aria-hidden="true">↓</span></a>
+          <a href="#lecture-demo" class="text-link" id="watch-demo">Watch 29-second demo <span aria-hidden="true">↓</span></a>
         </div>
         <ul class="hero-assurance" aria-label="Getting started details">
           <li>No card required</li>
@@ -87,14 +87,39 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </div>
 
-      <div class="product-stage" aria-label="Preview of the current Audicap Chrome extension while recording a course tab">
-        <div class="real-plugin-preview">
-          <iframe src="/audicap-popup-preview.html" title="Audicap extension Live view with sample course content" loading="eager" tabindex="-1"></iframe>
-          <p class="preview-caption">Current extension UI · Sample course content</p>
+      <div class="product-stage">
+        <div class="lecture-player">
+          <video id="lecture-demo" aria-label="Audicap demo with an astronomy lecture" controls playsinline
+            width="1920" height="1080" preload="none" poster="/demo/audicap-lecture-poster.webp">
+            <source src="/demo/audicap-lecture-demo.mp4" type="video/mp4" />
+            <track kind="captions" src="/demo/audicap-lecture-en.vtt" srclang="en" label="English" />
+            <a href="/demo/audicap-lecture-demo.mp4">Watch the Audicap demo</a>
+          </video>
+          <button type="button" class="demo-play" hidden aria-label="Play the 29-second Audicap demo">
+            <span aria-hidden="true">▶</span> 0:29
+          </button>
         </div>
       </div>
     </div>
   </section>
+
+  <script>
+    const video = document.querySelector<HTMLVideoElement>('#lecture-demo');
+    const cover = document.querySelector<HTMLButtonElement>('.demo-play');
+    const link = document.querySelector<HTMLAnchorElement>('#watch-demo');
+    if (video && cover && link) {
+      cover.hidden = false;
+      const playDemo = () => {
+        cover.hidden = true;
+        video.focus({ preventScroll: true });
+        video.play().catch(() => { cover.hidden = false; });
+      };
+      cover.addEventListener('click', playDemo);
+      link.addEventListener('click', playDemo);
+      video.addEventListener('play', () => { cover.hidden = true; });
+      video.addEventListener('ended', () => { cover.hidden = false; });
+    }
+  </script>
 
   <section class="signal-strip" aria-label="Product principles">
     <div class="container signal-grid">
