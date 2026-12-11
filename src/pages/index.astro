@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const youtubeId = import.meta.env.PUBLIC_DEMO_YOUTUBE_ID?.trim();
+const youtubeId = import.meta.env.PUBLIC_DEMO_YOUTUBE_ID?.trim() ?? 'trOvLqdgu3M';
 if (youtubeId && !/^[A-Za-z0-9_-]{11}$/.test(youtubeId)) {
   throw new Error('PUBLIC_DEMO_YOUTUBE_ID must be an 11-character YouTube video ID.');
 }
