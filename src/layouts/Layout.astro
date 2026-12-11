@@ -50,7 +50,7 @@ const bodyClasses = {
 
   <slot name="head" />
 
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href={variant === 'home' ? '/style.css?v=lecture-demo-2' : '/style.css'}>
   <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png">
