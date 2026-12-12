@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const youtubeId = import.meta.env.PUBLIC_DEMO_YOUTUBE_ID?.trim() ?? 'trOvLqdgu3M';
+const youtubeId = import.meta.env.PUBLIC_DEMO_YOUTUBE_ID?.trim() ?? 'abXmt1JNDSQ';
 if (youtubeId && !/^[A-Za-z0-9_-]{11}$/.test(youtubeId)) {
   throw new Error('PUBLIC_DEMO_YOUTUBE_ID must be an 11-character YouTube video ID.');
 }
-const demoFile = '/demo/audicap-lecture-demo.mp4?v=e259b767';
+const demoFile = '/demo/audicap-lecture-demo.mp4?v=62d49344';
 ---
 
 <Layout 
@@ -79,7 +79,7 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=e259b767';
         <p class="hero-lede">Audicap captures course and training audio playing in Chrome, turns it into a live transcript, and keeps it ready for notes, review, and export.</p>
         <div class="hero-actions">
           <a href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=home_professional_learning" class="btn btn-primary">Add to Chrome — free <span aria-hidden="true">→</span></a>
-          <a href={youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : '#lecture-demo'} class="text-link" id="watch-demo">Watch 29-second demo <span aria-hidden="true">↓</span></a>
+          <a href={youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : '#lecture-demo'} class="text-link" id="watch-demo">Watch 30-second demo <span aria-hidden="true">↓</span></a>
         </div>
         <ul class="hero-assurance" aria-label="Getting started details">
           <li>No card required</li>
@@ -94,14 +94,14 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=e259b767';
 
       <div class="product-stage">
         <div class="lecture-player" data-youtube-id={youtubeId}>
-          <video id="lecture-demo" aria-label="Audicap demo with an astronomy lecture" controls playsinline
-            width="1920" height="1080" preload="none" poster="/demo/audicap-lecture-poster.webp">
+          <video id="lecture-demo" aria-label="Live bilingual subtitles in Chrome with Audicap" controls playsinline
+            width="1920" height="1080" preload="none" poster="/demo/audicap-lecture-poster.webp?v=e9e168cb">
             <source src={demoFile} type="video/mp4" />
-            <track kind="captions" src="/demo/audicap-lecture-en.vtt" srclang="en" label="English" />
+            <track kind="captions" src="/demo/audicap-lecture-en.vtt?v=2e76f065" srclang="en" label="English" />
             <a href={demoFile}>Watch the Audicap demo</a>
           </video>
-          <button type="button" class="demo-play" hidden aria-label="Play the 29-second Audicap demo">
-            <span aria-hidden="true">▶</span> 0:29
+          <button type="button" class="demo-play" hidden aria-label="Play the 30-second Audicap demo">
+            <span aria-hidden="true">▶</span> 0:30
           </button>
         </div>
         <p class="preview-caption" id="demo-alternative" hidden={!youtubeId}>
@@ -118,6 +118,8 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=e259b767';
     const player = document.querySelector<HTMLElement>('.lecture-player');
     const alternative = document.querySelector<HTMLElement>('#demo-alternative');
     if (video && cover && link && player && alternative) {
+      // Keep the native controls off the bilingual poster until the first play.
+      video.controls = false;
       cover.hidden = false;
       const playDemo = (event: Event) => {
         cover.hidden = true;
@@ -127,7 +129,7 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=e259b767';
           let frame = player.querySelector('iframe');
           if (!frame) {
             frame = document.createElement('iframe');
-            frame.title = 'Audicap demo with an astronomy lecture';
+            frame.title = video.getAttribute('aria-label') || 'Audicap demo';
             frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
             frame.allowFullscreen = true;
             frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -137,10 +139,14 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=e259b767';
           frame.focus();
           return;
         }
+        video.controls = true;
         video.focus({ preventScroll: true });
         video.play().catch(() => { cover.hidden = false; alternative.hidden = false; });
       };
       video.querySelector('source')?.addEventListener('error', () => { alternative.hidden = false; });
+      video.addEventListener('click', (event) => {
+        if (!video.controls) playDemo(event);
+      });
       cover.addEventListener('click', playDemo);
       link.addEventListener('click', playDemo);
       video.addEventListener('play', () => { cover.hidden = true; });
