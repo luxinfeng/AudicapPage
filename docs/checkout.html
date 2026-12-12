@@ -73,17 +73,30 @@
     const errorEl = document.getElementById('error');
     const spinnerEl = document.getElementById('spinner');
 
-    function showError(msg) {
+    const reported = new Set();
+    function showError(msg, stage) {
       spinnerEl.style.display = 'none';
       statusEl.textContent = 'Error';
       errorEl.textContent = msg;
       errorEl.style.display = 'block';
+
+      // A checkout URL carries transaction and client data. Send only a fixed stage code.
+      if (window.location.origin !== 'https://audicap.work' || environment !== 'production' ||
+          !transactionId || !stage || reported.has(stage)) return;
+      reported.add(stage);
+      void fetch('https://api.audicap.work/v1/error-report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', keepalive: true,
+        body: JSON.stringify({ context: stage, error: 'checkout unavailable' }),
+      }).catch(() => {});
+
     }
 
     if (!transactionId || !clientToken) {
-      showError('Missing transaction ID or client token');
+      showError('Missing transaction ID or client token', 'PADDLE_CONFIG');
     } else if (typeof window.Paddle === 'undefined') {
-      showError('Unable to load payment system. Please disable ad blockers or refresh and try again.');
+      showError('Unable to load payment system. Please disable ad blockers or refresh and try again.', 'PADDLE_LOAD');
     } else {
       try {
         // Set environment
@@ -95,7 +108,7 @@
         Paddle.Initialize({
           token: clientToken,
           eventCallback: function(event) {
-            console.log('Paddle event:', event.name, event.data);
+            console.log('Paddle event:', event.name);
 
             if (event.name === 'checkout.completed') {
               // 从事件数据中提取交易信息
@@ -129,7 +142,7 @@
             }
 
             if (event.name === 'checkout.error') {
-              showError('Payment error. Please try again.');
+              showError('Payment error. Please try again.', 'PADDLE_ERROR');
             }
           }
         });
@@ -142,7 +155,7 @@
         statusEl.textContent = 'Please complete your payment...';
 
       } catch (err) {
-        showError(err.message);
+        showError(err.message, 'PADDLE_INIT');
       }
     }
   </script></body></html>
