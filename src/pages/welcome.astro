@@ -1,0 +1,53 @@
+---
+import ExtensionPage from '../layouts/ExtensionPage.astro';
+---
+<ExtensionPage title="Try live captions">
+  <div class="trial">
+    <div>
+      <p class="kicker">30-second demo</p>
+      <h1>Try live captions</h1>
+      <ol>
+        <li><span>Click <strong>Audicap</strong> in the Chrome toolbar on this tab. Sign in if asked.</span></li>
+        <li><span>Choose <strong>Start Recording</strong> in the side panel, then play the video with sound on.</span></li>
+        <li><span>Watch the words appear in the side panel. Click <strong>Stop Recording</strong> when you’re done.</span></li>
+      </ol>
+      <p class="note">Playing the video is free. Recording uses your normal balance, billed by the minute. The recording keeps running after the video ends.</p>
+    </div>
+    <figure>
+      <video controls playsinline preload="metadata" poster="/demo/audicap-lecture-poster.webp" aria-label="Audicap demo with English narration">
+        <source src="/demo/audicap-lecture-demo.mp4" type="video/mp4" />
+        <track kind="captions" src="/demo/audicap-lecture-en.vtt" srclang="en" label="English" />
+      </video>
+      <figcaption aria-live="polite">Listen for “No captions on your private course?”</figcaption>
+    </figure>
+  </div>
+  <script>
+    const video = document.querySelector('video')!;
+    const hint = document.querySelector('figcaption')!;
+    const original = hint.textContent;
+    video.addEventListener('ended', () => {
+      hint.textContent = 'Finished? Click Stop Recording in Audicap to stop using credits.';
+    });
+    video.addEventListener('play', () => { hint.textContent = original; });
+    const unavailable = () => {
+      hint.textContent = 'Video unavailable. Stop recording, then try a tab with a video of your own.';
+    };
+    video.addEventListener('error', unavailable);
+    video.querySelector('source')?.addEventListener('error', unavailable);
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) unavailable();
+  </script>
+</ExtensionPage>
+<style>
+  .trial { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: clamp(28px, 5vw, 76px); }
+  ol { list-style: none; margin: 1.8rem 0; }
+  li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; counter-increment: step; margin-bottom: 1rem; }
+  li::before { content: counter(step); text-align: center; line-height: 30px; width: 30px; height: 30px; border-radius: 50%; background: var(--home-teal); color: white; font-weight: bold; font-size: .9rem; }
+  .note { border-top: 1px solid var(--home-line); padding-top: 1rem; }
+  figure { min-width: 0; border-radius: 12px; overflow: hidden; background: var(--home-night); color: white; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+  figcaption { font-size: .93rem; padding: 16px 20px; border-top: 1px solid #ffffff30; }
+  @media (max-width: 820px) {
+    .trial { grid-template-columns: 1fr; max-width: 590px; margin: auto; }
+    ol { margin: 1.3rem 0; }
+  }
+</style>

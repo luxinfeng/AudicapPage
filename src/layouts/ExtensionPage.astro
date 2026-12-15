@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{Astro.props.title} | Audicap</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="home-page">
+    <div class="page">
+      <nav aria-label="Audicap">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-name">Audicap</span>
+        </a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <main><slot /></main>
+    </div>
+  </body>
+</html>
+<style>
+  .page { max-width: 1152px; margin: auto; padding: 0 clamp(20px, 5vw, 56px) 48px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 21px 0; border-bottom: 1px solid var(--home-line); }
+  nav > a:last-child { color: var(--home-ink-soft); font-size: .88rem; }
+  main { margin-top: clamp(32px, 8vh, 96px); }
+  main :global(h1) { font: 500 clamp(2.5rem, 5vw, 4.4rem)/1.04 var(--display); letter-spacing: -.045em; text-wrap: balance; }
+  main :global(.kicker) { color: var(--home-teal); font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 12px; }
+  main :global(.note) { font-size: .875rem; color: var(--home-ink-soft); line-height: 1.5; }
+  :global(:focus-visible) { outline: 3px solid var(--home-blue); outline-offset: 4px; }
+</style>

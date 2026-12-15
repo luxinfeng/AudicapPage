@@ -20,10 +20,14 @@ const nonIndexablePaths = new Set([
   '/checkout.html',
   '/og-share-generator.html',
   '/share.html',
-  '/success.html'
+  '/success.html',
+  '/uninstall.html',
+  '/welcome.html'
 ]);
 
 const requiredPageSnippets = new Map([
+  ['docs/welcome.html', ['noindex, nofollow', '/demo/audicap-lecture-demo.mp4', 'Start Recording', 'Stop Recording']],
+  ['docs/uninstall.html', ['noindex, nofollow', 'name="reason"', 'Send feedback', 'uninstall_']],
   ['docs/checkout.html', [
     'https://cdn.paddle.com/paddle/v2/paddle.js',
     'Paddle.Initialize',

@@ -1,0 +1,101 @@
+---
+import ExtensionPage from '../layouts/ExtensionPage.astro';
+
+const reasons = [
+  ['one_time', 'I only needed it once'],
+  ['sign_in', 'I couldn’t sign in'],
+  ['no_captions', 'I couldn’t get captions to appear'],
+  ['quality', 'The captions or translations weren’t accurate enough'],
+  ['price', 'The free minutes or price didn’t work for me'],
+  ['privacy', 'I had privacy concerns'],
+  ['other', 'Something else'],
+];
+---
+<ExtensionPage title="Uninstall feedback">
+  <div class="survey">
+    <p class="kicker">Audicap removed</p>
+    <h1 id="question">Why did you uninstall?</h1>
+    <form aria-labelledby="question">
+      <p>Choose the main reason, or close this tab to skip.</p>
+      <fieldset aria-labelledby="question">
+        {reasons.map(([value, label]) => (
+          <label><input type="radio" name="reason" value={value} required />{label}</label>
+        ))}
+      </fieldset>
+      <p class="note">We use Google Analytics to count responses. Your answer won’t include your Audicap account or transcripts.</p>
+      <button type="submit" disabled>Send feedback</button>
+      <noscript>Enable JavaScript to send feedback.</noscript>
+    </form>
+    <p id="status" role="status" tabindex="-1"></p>
+  </div>
+  <script is:inline>
+    const form = document.querySelector('form');
+    const button = form.querySelector('button');
+    const statusLine = document.querySelector('#status');
+    const options = form.querySelector('fieldset');
+    const id = 'G-04VJZMNQV9';
+    let analytics;
+    function loadAnalytics() {
+      if (!analytics) {
+        analytics = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+          script.onload = resolve;
+          script.onerror = () => { analytics = null; reject(); };
+          document.head.append(script);
+        });
+      }
+      return analytics;
+    }
+    button.disabled = false;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const reason = form.querySelector('input:checked')?.value;
+      if (!reason) return;
+      options.disabled = button.disabled = true;
+      statusLine.textContent = 'Sending…';
+      try {
+        await Promise.race([
+          loadAnalytics(),
+          new Promise((_, reject) => setTimeout(reject, 8000))
+        ]);
+      } catch {
+        statusLine.textContent = 'Couldn’t load Google Analytics. Try again or close this tab.';
+        options.disabled = button.disabled = false;
+        return;
+      }
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+      const timeout = setTimeout(() => {
+        statusLine.textContent = 'We couldn’t confirm delivery. You can close this tab.';
+        options.disabled = button.disabled = false;
+      }, 8000);
+      gtag('event', 'uninstall_' + reason, {
+        reason,
+        event_callback() {
+          clearTimeout(timeout);
+          form.hidden = true;
+          statusLine.textContent = 'Thanks for your feedback. You can close this tab.';
+          statusLine.focus();
+        }
+      });
+    });
+  </script>
+</ExtensionPage>
+<style>
+  .survey { max-width: 580px; margin: auto; }
+  .survey h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin-bottom: 14px; }
+  fieldset { border: 0; margin: 22px 0 16px; min-width: 0; }
+  label { padding: 12px 14px; display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--home-line); cursor: pointer; line-height: 1.4; }
+  label:last-child { border-bottom: 1px solid var(--home-line); }
+  label:hover { background: #fff9; }
+  label:has(:checked) { background: #d8eee8; }
+  input { accent-color: var(--home-teal); flex: none; width: 18px; height: 18px; }
+  button { margin-top: 20px; font: inherit; font-weight: 650; padding: 12px 24px; color: white; border: 0; border-radius: 6px; background: var(--home-night); cursor: pointer; }
+  button:hover { background: var(--home-teal); }
+  button:disabled { opacity: .6; cursor: wait; }
+  #status:not(:empty) { margin-top: 20px; color: var(--home-teal); font-weight: 600; }
+</style>
