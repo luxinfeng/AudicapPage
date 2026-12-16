@@ -13,15 +13,26 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Check Worker and alert delivery independently
+        id: alerts
         shell: bash
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --max-time 10 --retry 2 --retry-all-errors \
             https://api.audicap.work/health/alerts | jq -se 'length == 1 and .[0].ok == true'
+      - name: Check the latest recording probes without starting another recording
+        id: recording
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 10 --retry 2 --retry-all-errors \
+            https://api.audicap.work/health/recording | jq -se 'length == 1 and .[0].ok == true'
       - name: Notify backup channel
         if: failure() && vars.AUDICAP_MONITOR_ENABLED != 'false'
         env:
           BACKUP_URL: ${{ secrets.AUDICAP_BACKUP_FEISHU_URL }}
+          ALERT_STATUS: ${{ steps.alerts.outcome }}
+          RECORDING_STATUS: ${{ steps.recording.outcome }}
         shell: bash
         run: |
           set -euo pipefail
@@ -29,6 +40,10 @@ jobs:
             echo "::error::Missing or invalid AUDICAP_BACKUP_FEISHU_URL. Check the Actions failure directly."
             exit 1
           fi
+          message="P0｜Audicap 外部巡检失败。告警服务 ${ALERT_STATUS}，自动试录 ${RECORDING_STATUS}。请检查 API、定时任务、告警积压和两家语音服务。"
+          if [[ "$ALERT_STATUS" == success ]]; then
+            message="P1｜Audicap 自动试录连续失败或结果过期，请检查定时任务、临时授权、实时连接和字幕。"
+          fi
           curl --fail --silent --max-time 10 -H 'Content-Type: application/json' \
-            -d '{"msg_type":"text","content":{"text":"P0｜Audicap 健康检查未通过，请检查 API、语音密钥、数据库、定时任务及告警积压。"}}' \
+            -d "$(jq -nc --arg text "$message" '{msg_type:"text",content:{text:$text}}')" \
             "$BACKUP_URL" | jq -se 'length == 1 and (.[0].code // .[0].StatusCode) == 0'
