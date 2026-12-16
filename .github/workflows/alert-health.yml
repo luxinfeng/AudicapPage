@@ -7,7 +7,8 @@ permissions: {}
 concurrency: audicap-alert-health
 jobs:
   check:
-    if: github.event_name == 'workflow_dispatch' || vars.AUDICAP_MONITOR_ENABLED == 'true'
+    # Opt out explicitly. An unset variable must never silently skip the check.
+    if: vars.AUDICAP_MONITOR_ENABLED != 'false' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -18,13 +19,16 @@ jobs:
           curl --fail --silent --show-error --max-time 10 --retry 2 --retry-all-errors \
             https://api.audicap.work/health/alerts | jq -se 'length == 1 and .[0].ok == true'
       - name: Notify backup channel
-        if: failure() && vars.AUDICAP_MONITOR_ENABLED == 'true'
+        if: failure() && vars.AUDICAP_MONITOR_ENABLED != 'false'
         env:
           BACKUP_URL: ${{ secrets.AUDICAP_BACKUP_FEISHU_URL }}
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$BACKUP_URL" == https://open.feishu.cn/open-apis/bot/v2/hook/* ]] || exit 1
+          if [[ ! "$BACKUP_URL" =~ ^https://open\.feishu\.cn/open-apis/bot/v2/hook/[a-zA-Z0-9_-]+$ ]]; then
+            echo "::error::Missing or invalid AUDICAP_BACKUP_FEISHU_URL. Check the Actions failure directly."
+            exit 1
+          fi
           curl --fail --silent --max-time 10 -H 'Content-Type: application/json' \
             -d '{"msg_type":"text","content":{"text":"P0｜Audicap 健康检查未通过，请检查 API、语音密钥、数据库、定时任务及告警积压。"}}' \
             "$BACKUP_URL" | jq -se 'length == 1 and (.[0].code // .[0].StatusCode) == 0'
