@@ -7,47 +7,131 @@ import ExtensionPage from '../layouts/ExtensionPage.astro';
       <p class="kicker">30-second demo</p>
       <h1>Try live captions</h1>
       <ol>
-        <li><span>Click <strong>Audicap</strong> in the Chrome toolbar on this tab. Sign in if asked.</span></li>
-        <li><span>Choose <strong>Start Recording</strong> in the side panel, then play the video with sound on.</span></li>
-        <li><span>Watch the words appear in the side panel. Click <strong>Stop Recording</strong> when you’re done.</span></li>
+        <li><span>Click <strong>Audicap</strong> in Chrome’s toolbar on this tab. Sign in with Google if asked.</span></li>
+        <li><span>Choose <strong>Start Recording</strong> in the side panel. If you see a <strong>GO</strong> badge, click Audicap in the toolbar again.</span></li>
+        <li><span>Once you see <strong>Recording</strong>, press <strong>Play</strong> if the video hasn’t started. Follow the words in the side panel.</span></li>
       </ol>
-      <p class="note">Playing the video is free. Recording uses your normal balance, billed by the minute. The recording keeps running after the video ends.</p>
+      <p class="note">Playing the video is free. Recording uses your minutes. The latest Audicap stops when the sample ends. You can click <strong>Stop Recording</strong> at any time.</p>
     </div>
     <figure>
       <video controls playsinline preload="metadata" poster="/demo/audicap-lecture-poster.webp" aria-label="Audicap demo with English narration">
         <source src="/demo/audicap-lecture-demo.mp4" type="video/mp4" />
         <track kind="captions" src="/demo/audicap-lecture-en.vtt" srclang="en" label="English" />
       </video>
-      <figcaption aria-live="polite">Listen for “No captions on your private course?”</figcaption>
+      <figcaption>
+        <span role="status">Start recording before you play the sample.</span>
+        <button type="button" hidden>Play sample</button>
+      </figcaption>
     </figure>
   </div>
   <script>
     const video = document.querySelector('video')!;
-    const hint = document.querySelector('figcaption')!;
-    const original = hint.textContent;
-    video.addEventListener('ended', () => {
-      hint.textContent = 'Finished? Click Stop Recording in Audicap to stop using credits.';
-    });
-    video.addEventListener('play', () => { hint.textContent = original; });
-    const unavailable = () => {
+    const hint = document.querySelector('figcaption span')!;
+    const play = document.querySelector<HTMLButtonElement>('figcaption button')!;
+    let unavailable = false;
+    let cue = '';
+    let auto = false;
+    const sent = new Set<string>();
+
+    // Chrome observes same-document URL changes. Only echo the short-lived cue and
+    // a fixed outcome, without history entries, network requests or account data.
+    function report(outcome: 'auto_playing' | 'manual_playing' | 'autoplay_blocked' | 'playback_failed' | 'ended') {
+      if (!cue || sent.has(outcome) || location.hash) return;
+      sent.add(outcome);
+      try {
+        history.replaceState(history.state, '', '#audicap-demo=' + cue + ':' + outcome);
+        history.replaceState(history.state, '', location.pathname + location.search);
+      } catch { /* Playback works even if the browser disallows history updates. */ }
+    }
+
+    function showPlay() {
+      if (unavailable || !video.paused) return;
+      hint.textContent = 'Ready for captions. Play the sample with sound on.';
+      play.hidden = false;
+    }
+
+    async function startSample(automatic: boolean) {
+      if (unavailable) {
+        report('playback_failed');
+        return;
+      }
+      const request = cue;
+      auto = automatic;
+      play.hidden = true;
+      try {
+        // A user may have pressed Play before Chrome finished authorizing the tab.
+        video.currentTime = 0;
+        await video.play();
+        if (request === cue && !video.paused) report(automatic ? 'auto_playing' : 'manual_playing');
+      } catch (error) {
+        if (request !== cue) return;
+        auto = false;
+        const reason = error instanceof DOMException ? error.name : '';
+        if (reason !== 'AbortError') {
+          report(automatic && reason === 'NotAllowedError' ? 'autoplay_blocked' : 'playback_failed');
+        }
+        showPlay();
+      }
+    }
+
+    function onRecordingReady() {
+      const match = /^#audicap-play=([a-f0-9-]{36})$/.exec(location.hash);
+      if (!match && location.hash !== '#audicap-play') return;
+      cue = match?.[1] ?? ''; // Older extensions only send the playback command.
+      sent.clear();
+      auto = false;
+      history.replaceState(history.state, '', location.pathname + location.search);
+      if (unavailable) report('playback_failed');
+      else if (!document.hidden) void startSample(true);
+      else showPlay();
+    }
+
+    function showPlaybackHint() {
+      if (unavailable || video.paused) return;
+      play.hidden = true;
+      hint.textContent = video.muted || video.volume === 0
+        ? 'Turn on the video sound to hear the sample.'
+        : 'Look for “No captions on your private course?” in the side panel.';
+    }
+
+    function showError() {
+      unavailable = true;
+      report('playback_failed');
+      play.hidden = true;
       hint.textContent = 'Video unavailable. Stop recording, then try a tab with a video of your own.';
-    };
-    video.addEventListener('error', unavailable);
-    video.querySelector('source')?.addEventListener('error', unavailable);
-    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) unavailable();
+    }
+
+    play.addEventListener('click', () => void startSample(false));
+    video.addEventListener('pause', () => { auto = false; });
+    video.addEventListener('playing', () => {
+      if (!video.paused && !unavailable) report(auto ? 'auto_playing' : 'manual_playing');
+      showPlaybackHint();
+    });
+    video.addEventListener('volumechange', showPlaybackHint);
+    video.addEventListener('ended', () => {
+      report('ended');
+      hint.textContent = 'Demo complete. Check Audicap for your transcript. If it’s still recording, click Stop Recording.';
+    });
+    video.addEventListener('error', showError);
+    video.querySelector('source')?.addEventListener('error', showError);
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showError();
+    window.addEventListener('hashchange', onRecordingReady);
+    onRecordingReady();
   </script>
 </ExtensionPage>
 <style>
   .trial { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: clamp(28px, 5vw, 76px); }
-  ol { list-style: none; margin: 1.8rem 0; }
-  li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; counter-increment: step; margin-bottom: 1rem; }
-  li::before { content: counter(step); text-align: center; line-height: 30px; width: 30px; height: 30px; border-radius: 50%; background: var(--home-teal); color: white; font-weight: bold; font-size: .9rem; }
+  ol { list-style: none; margin: 1.8rem 0; padding: 0; counter-reset: step; }
+  li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; counter-increment: step; margin-bottom: 1rem; }
+  li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--home-line); font-weight: bold; font-size: .9rem; }
   .note { border-top: 1px solid var(--home-line); padding-top: 1rem; }
-  figure { min-width: 0; border-radius: 12px; overflow: hidden; background: var(--home-night); color: white; }
+  figure { min-width: 0; margin: 0; border-radius: 12px; overflow: hidden; background: var(--home-night); }
   video { display: block; width: 100%; aspect-ratio: 16 / 9; }
-  figcaption { font-size: .93rem; padding: 16px 20px; border-top: 1px solid #ffffff30; }
+  figcaption { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: .93rem; padding: 16px 20px; border-top: 1px solid rgba(255,255,255,.16); color: #fff; }
+  figcaption span { flex: 1 1 200px; }
+  button { padding: 10px 18px; border-radius: 24px; background: white; color: var(--home-night); font: inherit; font-weight: 650; border: 0; cursor: pointer; }
   @media (max-width: 820px) {
-    .trial { grid-template-columns: 1fr; max-width: 590px; margin: auto; }
-    ol { margin: 1.3rem 0; }
+    .trial { grid-template-columns: 1fr; gap: 20px; }
+    ol { margin: 1rem 0; }
   }
 </style>
