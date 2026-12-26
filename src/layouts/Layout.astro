@@ -1,4 +1,5 @@
 ---
+import { installLink, languageNames } from '../discovery';
 import BrandMark from '../components/BrandMark.astro';
 
 interface Props {
@@ -18,6 +19,10 @@ const {
 } = Astro.props;
 
 const usesProfessionalShell = variant === 'home' || variant === 'seo';
+const language = hreflangs.find(h => h.lang !== 'x-default' && h.url === canonical)?.lang ?? 'en';
+const translations = hreflangs.filter(h => h.lang !== 'x-default' && h.lang !== language);
+const pagePath = canonical ? new URL(canonical).pathname : Astro.url.pathname;
+const headerCampaign = pagePath === '/' ? 'home_header' : pagePath.split('/').pop()!.replace(/\.html$/, '').replaceAll('-', '_') + '_header';
 const bodyClasses = {
   'home-page': usesProfessionalShell,
   'seo-page': variant === 'seo'
@@ -25,11 +30,11 @@ const bodyClasses = {
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={language}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title}</title>
+  <title>{title.trim()}</title>
   <meta name="description" content={description}>
   {canonical && <link rel="canonical" href={canonical} />}
   {hreflangs.map((h) => (
@@ -53,7 +58,7 @@ const bodyClasses = {
 
   <slot name="head" />
 
-  <link rel="stylesheet" href="/style.css?v=blue-a">
+  <link rel="stylesheet" href="/style.css?v=guides-1">
   <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png">
@@ -72,7 +77,7 @@ const bodyClasses = {
           <a href="/#pricing">Pricing</a>
           <a href="/blog/">Guides</a>
         </nav>
-        <a class="header-cta" href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=home_header">Add to Chrome <span aria-hidden="true">↗</span></a>
+        <a class="header-cta" href={installLink(headerCampaign)}>Add to Chrome <span aria-hidden="true">↗</span></a>
       </div>
     </header>
   ) : (
@@ -89,6 +94,15 @@ const bodyClasses = {
     </header>
   )}
 
+  {translations.length > 0 && (
+    <div class="languages" aria-label="Other languages" role="navigation">
+      <div class="container">
+        {translations.map(({ lang, url }) =>
+          <a href={new URL(url).pathname} hreflang={lang} lang={lang}>{languageNames[lang]}</a>
+        )}
+      </div>
+    </div>
+  )}
   <main>
     <slot />
   </main>
@@ -99,7 +113,7 @@ const bodyClasses = {
         <div class="footer-brand"><a href="/" class="brand" aria-label="Audicap home"><BrandMark /><span class="brand-name">Audicap<small>Captions & notes</small></span></a><p>Live captions. Searchable transcripts. Smarter notes.</p></div>
         <div class="footer-column"><strong>Product</strong><a href="/#product">Overview</a><a href="/#workflow">How it works</a><a href="/#pricing">Pricing</a><a href="/use-cases/">Use cases</a></div>
         <div class="footer-column"><strong>Resources</strong><a href="/blog/">Guides</a><a href="/alternatives/">Alternatives</a><a href="/use-cases/professional-learning.html">Professional learning</a><a href="mailto:support@audicap.work">Contact</a></div>
-        <div class="footer-column"><strong>Company</strong><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refund.html">Refund policy</a></div>
+        <div class="footer-column"><strong>Company</strong><a href="/about.html">About Audicap</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refund.html">Refund policy</a></div>
       </div>
       <div class="container footer-bottom"><span>© 2026 Audicap. All rights reserved.</span><span>Built for the work of learning.</span></div>
     </footer>
@@ -107,6 +121,7 @@ const bodyClasses = {
     <footer>
       <div class="container">
         <div class="footer-links">
+          <a href="/about.html">About Audicap</a>
           <a href="/privacy.html">Privacy Policy</a>
           <a href="/terms.html">Terms of Service</a>
           <a href="/refund.html">Refund Policy</a>
@@ -126,14 +141,41 @@ const bodyClasses = {
     function gtag(){window.dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-04VJZMNQV9');
+    // Only record an allowlisted source label. Never forward query text or a referring URL.
+    const canonicalPage = document.querySelector('link[rel="canonical"]');
+    const contentContext = canonicalPage && {
+      content_path: new URL(canonicalPage.href).pathname,
+      content_lang: document.documentElement.lang,
+      site_release: 'discovery_1'
+    };
+    if (contentContext) {
+      const platforms = new Map([
+        ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'],
+        ['perplexity.ai', 'perplexity'], ['gemini.google.com', 'gemini'],
+        ['copilot.microsoft.com', 'copilot'], ['claude.ai', 'claude']
+      ]);
+      const refHost = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+      const taggedSource = new URLSearchParams(location.search).get('utm_source');
+      const platform = platforms.get(refHost) || platforms.get(taggedSource);
+      if (platform) gtag('event', 'ai_referral_view', { ...contentContext, ai_platform: platform });
+    }
     document.addEventListener('click', function(event) {
-      var link = event.target.closest && event.target.closest('a[href*="chromewebstore.google.com"]');
-      if (!link) return;
+      var link = event.target.closest?.('a[href]');
+      if (!link || !contentContext) return;
       var destination = new URL(link.href);
-      gtag('event', 'chrome_web_store_click', {
-        campaign: destination.searchParams.get('utm_campaign') || 'unknown',
-        link_text: link.textContent.trim()
-      });
+      var context = {
+        ...contentContext,
+        cta_location: link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'body'
+      };
+      if (destination.hostname === 'chromewebstore.google.com') {
+        gtag('event', 'chrome_web_store_click', {
+          ...context,
+          campaign: destination.searchParams.get('utm_campaign') || 'unknown',
+          link_text: link.textContent.trim()
+        });
+      } else if (link.dataset.sample) {
+        gtag('event', 'guide_sample_click', { ...context, sample_type: link.dataset.sample });
+      }
     });
   </script>
 

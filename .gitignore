@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local search exports and measurement sheets may contain private data
+/local-reports/

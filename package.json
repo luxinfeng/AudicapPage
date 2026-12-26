@@ -10,7 +10,9 @@
     "dev:background": "astro dev --background",
     "dev:status": "astro dev status",
     "dev:stop": "astro dev stop",
-    "build": "astro build && node scripts/verify-rendered-pages.mjs",
+    "build": "astro build && node scripts/verify-rendered-pages.mjs && node scripts/audit-discovery.mjs --strict",
+    "audit:discovery": "node scripts/audit-discovery.mjs --strict",
+    "test:discovery": "node --test scripts/test-discovery.mjs && python3 -B scripts/test_measure.py",
     "preview": "astro preview",
     "astro": "astro"
   },

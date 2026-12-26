@@ -1,0 +1,87 @@
+{
+  "captured": "2026-12-26",
+  "source": "Built-in web search, one request per English prompt, first five returned URLs. Not Google ranks or AI recommendations.",
+  "prompts": "prompts.csv",
+  "results": [
+    {
+      "id": "anki",
+      "urls": [
+        "https://clozely.app/video-to-anki",
+        "https://clozely.app/youtube-to-anki",
+        "https://www.deckowl.com/flashcards/anki-flashcards-video",
+        "https://videoanki.app/",
+        "https://video2any.com/lecture-to-anki"
+      ]
+    },
+    {
+      "id": "caption",
+      "urls": [
+        "https://chromewebstore.google.com/detail/captiongo-dual-subtitles/dhapkmgdnokfkalcolenjclckejmgeci?hl=en",
+        "https://intersub.cc/en/faq",
+        "https://chromewebstore.google.com/detail/utranslate-live-bilingual/henjbgninacclibkcdogfbmhipddelln?hl=en-US",
+        "https://capisco.io/",
+        "https://deeptranslate.ai/blog/dual-subtitles-youtube-udemy-google-meet-guide"
+      ]
+    },
+    {
+      "id": "file",
+      "urls": [
+        "https://support.notta.ai/hc/en-us/articles/19476577110939-Notta-for-Personal-Study",
+        "https://slidecapture.com/",
+        "https://dokitscript.com/guides/transcribe-private-video",
+        "https://hovernotes.io/en/blog/lecture-video-transcript",
+        "https://vidnotes.app/blog/147-How-to-Transcribe-Online-Course-Videos-with-Subtitle-Timestamps"
+      ]
+    },
+    {
+      "id": "canvas",
+      "urls": [
+        "https://www.jsu.edu/online/faculty/new-canvas-features-2026.html",
+        "https://www.instructure.com/resources/blog/supporting-student-success-searchable-accessible-video-canvas",
+        "https://floate.app/use/lectures",
+        "https://wingit.school/lectures",
+        "https://community.instructure.com/en/instructure/kb/articles/664736-how-do-i-use-the-notebook-in-canvas-as-a-student"
+      ]
+    },
+    {
+      "id": "study",
+      "urls": [
+        "https://chromewebstore.google.com/detail/vidlore-course-notes-ai-t/fgbjjcngdndgdeiljinnejlpndljepef?hl=en",
+        "https://hovernotes.io/",
+        "https://hovernotes.io/udemy-notes",
+        "https://docs.clawhub.ai/rohitisavailable/skills/chalknotes",
+        "https://franklineh.com/chrome-extensions/video-notebook"
+      ]
+    },
+    {
+      "id": "meet",
+      "urls": [
+        "https://note-mate.app/blog/transcribe-google-meet-without-bot",
+        "https://instanttranscriber.com/tools/meeting-recorder",
+        "https://talkgraph.ai/blog/google-meet-notes-without-a-bot",
+        "https://whisperai.com/google-meet-transcription",
+        "https://instanttranscriber.com/use-cases/meeting-transcription"
+      ]
+    },
+    {
+      "id": "price",
+      "urls": [
+        "https://chromewebstore.google.com/detail/audio-translator/phnegjcmilllfibjapkpolnfiifcjhcb",
+        "https://shizue.net/",
+        "https://pixelion.ai/pixelion-live-captions-chrome-extension/",
+        "https://chromewebstore.google.com/detail/livecaptions-%E5%AE%9E%E6%97%B6%E5%AD%97%E5%B9%95-ai%E5%8F%8C%E8%AF%AD%E5%AD%97%E5%B9%95%E5%AE%9E/lbkbajjhgjohenpoipmiomnkogbleaef?hl=en",
+        "https://socket.dev/chrome/package/phnegjcmilllfibjapkpolnfiifcjhcb"
+      ]
+    },
+    {
+      "id": "export",
+      "urls": [
+        "https://pixelion.ai/live-transcribe-google-chrome/",
+        "https://subbeam.net/chrome-local-video-subtitles/",
+        "https://chromewebstore.google.com/detail/tab-subtitles-%E2%80%94-live-capt/egbheogpojgfgidcjffloaepeefbfobd",
+        "https://livesubweb.com/guide/transcribe-live-stream",
+        "https://github.com/BinyamMamo/live-captions-extension"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+---
+import Guide from '../layouts/Guide.astro';
+import LessonDemo from '../components/LessonDemo.astro';
+---
+<Guide path="/about.html" topic="About" campaign="about_product"
+  title="About Audicap"
+  description="Audicap is a Chrome extension for live bilingual captions, searchable transcripts and AI notes. It captures audio from a selected tab on your computer. You can include your microphone for a conversation without adding a bot to the call."
+  updated="2026-12-26"
+  related={[
+    ['/blog/transcribe-video-without-downloading.html', 'Try a short course recording'],
+    ['/blog/transcribe-google-meet-without-bot.html', 'Take notes in Google Meet'],
+    ['/#pricing', 'Credit packs and prices'],
+    ['/refund.html', 'Refund policy']
+  ]}>
+  <LessonDemo slot="visual" />
+  <h2>What can I do with Audicap?</h2>
+  <p><strong>Follow a course.</strong> Open a lesson in desktop Chrome. Read the original speech and a translation together in the side panel or a floating caption window. Find a term later in History, generate Study Notes and <a href="/blog/lecture-to-anki-flashcards.html">export Anki flashcards as CSV</a>.</p>
+  <p><strong>Review a meeting.</strong> With permission, open the web version of a call in Chrome. Choose Tab + Mic to include your voice, or Mic Off to capture just the tab. Meeting Notes can extract decisions and action items. Confirm names, dates and commitments before sharing.</p>
+  <p><strong>Take the text with you.</strong> Save plain text, Markdown or <a href="/blog/export-transcript-to-srt.html">SRT subtitles</a>. The extension works during playback. It cannot transcribe a closed tab, a separate desktop app or a meeting you didn’t attend.</p>
+  <h2 id="credits">What does it cost?</h2>
+  <p>Sign in with Google to get 30 free credits, valid for 30 days. A recording costs 1 credit per minute, rounded up for each session. Live translation is included. Generating or regenerating a summary costs 3 credits. Each follow-up question costs 1 credit.</p>
+  <p>For example, a 20-minute lecture with bilingual captions, one set of study notes and two questions costs <strong>25 credits</strong>. Opening those saved notes again is free.</p>
+  <p><a href="/#pricing">Credit packs</a> start at US$2.99 for 100 credits. Purchased credits last 365 days. There is no subscription or automatic renewal. You can <a href="/refund.html">request a refund for unused credits</a> within seven days of purchase. Other rights may apply.</p>
+  <h2>Where does the audio go?</h2>
+  <p>Audicap sends audio to a speech recognition service during recording. Transcripts sync to your account. Check the <a href="/privacy.html">privacy policy</a> and your organization’s rules before using it with sensitive material. Only record or share content with permission.</p>
+  <h2>How can I get help?</h2>
+  <p>Email <a href="mailto:support@audicap.work">support@audicap.work</a> with your Chrome version, the type of page you were using and what you saw. Leave out private transcripts and sign-in details.</p>
+</Guide>

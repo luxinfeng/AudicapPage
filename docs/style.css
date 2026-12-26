@@ -4347,3 +4347,8 @@ footer a:hover {
     border-bottom: 0;
   }
 }
+
+.languages { background: #f1f4f3; border-bottom: 1px solid #dee4e3; }
+.languages .container { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0 18px; }
+.languages a { color: #1c5262; font-size: .82rem; padding: 6px 0; text-underline-offset: 3px; }
+.home-page .learning-workflow .section-heading a { color: var(--home-teal); text-underline-offset: 3px; }

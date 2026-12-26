@@ -1,0 +1,49 @@
+---
+import Guide from '../../layouts/Guide.astro';
+---
+<Guide path="/blog/lecture-to-anki-flashcards.html" topic="Study notes" campaign="lecture_anki"
+  title="How to turn a lecture into Anki flashcards"
+  description="Play the lecture in Chrome, save the transcript in Audicap, then generate Study Notes. Export the glossary and self-check questions as an Anki CSV and import it in Anki on your computer."
+  published="2026-12-26" updated="2026-12-26"
+  related={[
+    ['/blog/transcribe-video-without-downloading.html', 'Transcribe a class without a video file'],
+    ['/use-cases/canvas-lecture-transcription.html', 'Find the right tab for a Canvas lecture'],
+    ['/about.html#credits', 'How credits work']
+  ]}>
+  <div class="sample" slot="visual">
+    <div class="label">Practice card <span>01 / 03</span></div>
+    <p>Active recall</p>
+    <details>
+      <summary>Check your answer</summary>
+      Trying to remember an answer before looking at your notes.
+    </details>
+    <a href="/samples/study-skills-anki.csv" data-sample="anki_csv" download>Download all three cards (.csv) ↓</a>
+  </div>
+  <h2>Try a three-card import first</h2>
+  <p>The <a href="/samples/study-skills-anki.csv" data-sample="anki_csv" download>sample CSV</a> uses Audicap’s export format with two terms and one practice question from an example lesson on study skills. You can try the import without creating an Audicap account.</p>
+  <ol>
+    <li>Open the CSV in a spreadsheet. The first line contains the column names <strong>Front, Back, Tags</strong>. Remove that line before importing unless your importer skips it. Save as a UTF-8 CSV.</li>
+    <li>In Anki for desktop, choose <strong>File → Import</strong>. Select the CSV, choose the Basic note type and set the separator to a comma.</li>
+    <li>In the preview, map the first column to Front, the second to Back and the third to Tags. You should see three notes with the question and answer in separate fields. Pick a deck and import.</li>
+  </ol>
+  <p>If a card contains only “Front” and “Back”, the header was imported too. If an answer splits at a comma, check that the CSV editor preserved quotation marks. See <a href="https://docs.ankiweb.net/importing/text-files.html">Anki’s text import guide</a> for field mapping and duplicate handling.</p>
+  <h2>Make a deck from your own lecture</h2>
+  <ol>
+    <li>Open a lecture you have permission to transcribe in desktop Chrome. Play the lesson, open Audicap, sign in and choose <strong>Start Recording</strong>.</li>
+    <li>Stop at the end of a topic. Open <strong>History</strong>, select the saved transcript and check important names and numbers against the original.</li>
+    <li>Choose <strong>Study Notes → Generate</strong>. Review the glossary and quiz answers. Generating or regenerating notes costs 3 credits each time, in addition to 1 credit per minute of transcription, rounded up.</li>
+    <li>Choose <strong>Anki CSV</strong> in the transcript export controls. Edit ambiguous questions before importing. For example, change “What does it mean?” to “What does active recall mean?”</li>
+  </ol>
+  <h2>What becomes a card?</h2>
+  <p>Glossary terms go on the front with definitions on the back. Quiz questions pair with their answers. If neither produces a card, the exporter uses key points. Cards are text only. Importing the file is a separate step from exporting it.</p>
+  <p>Missing the Anki CSV button? Check that the record has generated notes with glossary entries, quiz questions or key points. A raw transcript alone has no cards to export.</p>
+</Guide>
+
+<style>
+  .sample { padding: clamp(24px, 4vw, 44px); background: #fff; border-top: 5px solid var(--home-teal); box-shadow: 0 12px 32px #1024380d; }
+  .label { display: flex; justify-content: space-between; text-transform: uppercase; color: var(--home-teal); font-size: .78rem; font-weight: 700; letter-spacing: .1em; }
+  .sample p { font: 600 2.4rem/1.1 var(--display); margin: 35px 0 18px; }
+  details { border-top: 1px dashed var(--home-line); color: var(--home-ink-soft); }
+  summary { cursor: pointer; font-weight: 600; padding: 14px 0; color: var(--home-teal); }
+  .sample a { display: inline-block; margin-top: 18px; color: var(--home-blue); text-underline-offset: 4px; }
+</style>

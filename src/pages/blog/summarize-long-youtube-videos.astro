@@ -1,4 +1,5 @@
 ---
+import { guideTranslations } from '../../discovery';
 import Layout from '../../layouts/Layout.astro';
 ---
 
@@ -6,7 +7,7 @@ import Layout from '../../layouts/Layout.astro';
   title="How to Summarize Long YouTube Videos and Lectures | Audicap"
   description="Learn how to generate AI summaries, action items, and key points from long YouTube videos, even if they don't have built-in subtitles."
   canonical="https://audicap.work/blog/summarize-long-youtube-videos.html"
-  hreflangs={[{'lang': 'en', 'url': 'https://audicap.work/blog/summarize-long-youtube-videos.html'}, {'lang': 'x-default', 'url': 'https://audicap.work/blog/summarize-long-youtube-videos.html'}]}
+  hreflangs={guideTranslations('summarize-long-youtube-videos')}
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json">
@@ -47,10 +48,11 @@ import Layout from '../../layouts/Layout.astro';
 <li>Let the video play (you can put it in the background while you work).</li>
 <li>Once finished, click the "Summarize" feature within Audicap to instantly generate key points, action items, and a concise overview of the lecture.</li>
 </ol>
+<p>For a self-check after a lecture, <a href="/blog/lecture-to-anki-flashcards.html">export the study questions as Anki cards</a>.</p>
 <div class="article-callout">
 <h3>Try Audicap AI Summaries</h3>
 <p>Stop relying on YouTube's captions. Capture the raw audio and get perfect summaries every time.</p>
-<a class="btn btn-primary" href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo">Add Audicap to Chrome</a>
+<a class="btn btn-primary" href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=blog_summarize_long_youtube_videos">Add Audicap to Chrome</a>
 </div>
 </article>
 <aside class="article-sidebar">

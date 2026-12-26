@@ -1,0 +1,31 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import LessonDemo from '../../components/LessonDemo.astro';
+---
+<Guide path="/blog/transcribe-video-without-downloading.html" topic="Course audio" campaign="video_no_download"
+  title="How to transcribe a video without downloading it"
+  description="If you can play a lesson in a regular Chrome tab and have permission to transcribe it, Audicap can turn the tab’s audio into text as you listen. You don’t need a video file, a public URL or an existing subtitle track."
+  published="2026-12-26" updated="2026-12-26"
+  related={[
+    ['/blog/live-captions-translation.html', 'Watch with bilingual captions'],
+    ['/blog/transcribe-udemy-coursera-courses.html', 'Udemy and Coursera walkthrough'],
+    ['/blog/lecture-to-anki-flashcards.html', 'Make Anki cards from the transcript'],
+    ['/privacy.html', 'How audio and transcripts are handled']
+  ]}>
+  <LessonDemo slot="visual" />
+  <h2>Which method fits your video?</h2>
+  <p>If the player already provides a transcript you can use, start there. For a course behind a sign-in screen, a tool that only accepts public video links may not see your lesson. Audicap captures the sound from the tab you authorize while the video plays.</p>
+  <p>This requires an internet connection. Audio is streamed to a speech recognition provider, and transcripts sync to your account. Check the course rules and any recording consent requirements first. If the player restricts capture, ask the provider for an accessible transcript.</p>
+  <h2>Test the first minute</h2>
+  <ol>
+    <li>Start the lesson in desktop Chrome. If it opens a new tab, switch to the tab where you hear the speaker.</li>
+    <li>Click the Audicap toolbar icon on that tab. Sign in with Google. Choose <strong>Mic Off</strong> for lesson audio alone.</li>
+    <li>Click <strong>Start Recording</strong>. While a speaker is talking, check the sound meter and look for the first line of text. Only audio played during capture is included.</li>
+    <li>Choose <strong>Stop Recording</strong>. In <strong>History</strong>, open the session and look for a term you just heard. Export TXT for plain text, Markdown for notes or SRT for timed subtitles.</li>
+  </ol>
+  <h2>What if the transcript stays blank?</h2>
+  <p><strong>No sound on the meter.</strong> Check that audio is playing in the selected tab. A desktop app, a different tab or a paused video won’t supply sound to that recording. Stop and select the correct tab before trying again.</p>
+  <p><strong>The meter moves but words are missing.</strong> Look for speech rather than music or silence. Check your connection, then try a short section with one clear speaker. Compare technical terms with the course slides.</p>
+  <h2>Do I need to play the whole video?</h2>
+  <p>Yes, for a complete transcript. For just one explanation, seek to the start of that section before recording. A 12-minute, 15-second recording costs 13 credits. Live translation is included. Generating Study Notes afterward brings the total to 16 credits.</p>
+</Guide>

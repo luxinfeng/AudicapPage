@@ -32,3 +32,7 @@ npm run build
 - High-intent professional-learning landing pages must use `variant="seo"`.
 
 The production build verifies that the homepage and six high-value SEO pages contain the body classes required by their scoped CSS.
+
+## Search discovery and measurement
+
+See the [SEO and GEO evaluation guide](measurement/README.md) for baseline data, Search Console comparisons, GA4 events and a paired AI prompt test. Run `npm run build` before `npm run test:discovery`. The offline comparison scripts use Python 3.9+ and the standard library.

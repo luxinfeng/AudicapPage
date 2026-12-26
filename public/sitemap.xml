@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://audicap.work/</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://audicap.work/privacy.html</loc>
-    <lastmod>2026-02-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://audicap.work/terms.html</loc>
-    <lastmod>2026-02-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://audicap.work/refund.html</loc>
-    <lastmod>2026-02-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://audicap.work/blog/</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://audicap.work/blog/transcribe-google-meet-without-bot.html</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -44,13 +44,13 @@
   </url>
   <url>
     <loc>https://audicap.work/blog/pay-as-you-go-transcription-students.html</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://audicap.work/blog/live-translation-chrome-audio.html</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -62,19 +62,19 @@
   </url>
   <url>
     <loc>https://audicap.work/blog/transcribe-zoom-web.html</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://audicap.work/blog/live-captions-translation.html</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://audicap.work/use-cases/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://audicap.work/alternatives/otter-ai.html</loc>
-    <lastmod>2026-05-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://audicap.work/es/blog/transcribe-google-meet-without-bot.html</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -182,37 +182,37 @@
   </url>
   <url>
     <loc>https://audicap.work/zh-hant/blog/transcribe-google-meet-without-bot.html</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://audicap.work/alternatives/fireflies-ai.html</loc>
-    <lastmod>2026-06-28</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://audicap.work/alternatives/fathom.html</loc>
-    <lastmod>2026-06-28</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://audicap.work/blog/transcribe-udemy-coursera-courses.html</loc>
-    <lastmod>2026-06-28</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://audicap.work/blog/transcribe-microsoft-teams-web.html</loc>
-    <lastmod>2026-06-28</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://audicap.work/blog/summarize-long-youtube-videos.html</loc>
-    <lastmod>2026-06-28</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -251,5 +251,17 @@
     <lastmod>2026-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://audicap.work/about.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://audicap.work/blog/lecture-to-anki-flashcards.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://audicap.work/blog/transcribe-video-without-downloading.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

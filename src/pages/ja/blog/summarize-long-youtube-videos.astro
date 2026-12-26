@@ -1,4 +1,5 @@
 ---
+import { guideTranslations } from '../../../discovery';
 import Layout from '../../../layouts/Layout.astro';
 ---
 
@@ -8,7 +9,7 @@ import Layout from '../../../layouts/Layout.astro';
   "
   description="字幕が組み込まれていない場合でも、長い YouTube 動画から AI による要約、アクション アイテム、キー ポイントを生成する方法を学びます。"
   canonical="https://audicap.work/ja/blog/summarize-long-youtube-videos.html"
-  hreflangs={[{'lang': 'en', 'url': 'https://audicap.work/blog/summarize-long-youtube-videos.html'}, {'lang': 'x-default', 'url': 'https://audicap.work/blog/summarize-long-youtube-videos.html'}]}
+  hreflangs={guideTranslations('summarize-long-youtube-videos')}
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json">
@@ -115,7 +116,7 @@ import Layout from '../../../layouts/Layout.astro';
 <p>
         YouTube の字幕に依存するのはやめましょう。生の音声をキャプチャして、毎回完璧な要約を取得します。
        </p>
-<a class="btn btn-primary" href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo">
+<a class="btn btn-primary" href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=ja_blog_summarize_long_youtube_videos">
         Audicap を Chrome に追加する
        </a>
 </div>

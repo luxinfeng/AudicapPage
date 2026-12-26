@@ -1,0 +1,66 @@
+{
+  "pages": 42,
+  "reachable": 28,
+  "storeLinks": 62,
+  "tracked": 56,
+  "issues": {
+    "wrongLanguage": [
+      "/es/",
+      "/es/use-cases/youtube-transcript-generator.html",
+      "/es/blog/live-captions-translation.html",
+      "/es/blog/transcribe-google-meet-without-bot.html",
+      "/zh-hant/",
+      "/zh-hant/use-cases/youtube-transcript-generator.html",
+      "/zh-hant/blog/live-captions-translation.html",
+      "/zh-hant/blog/transcribe-google-meet-without-bot.html",
+      "/ja/blog/export-transcript-to-srt.html",
+      "/ja/blog/summarize-long-youtube-videos.html",
+      "/de/blog/export-transcript-to-srt.html",
+      "/de/blog/summarize-long-youtube-videos.html",
+      "/fr/blog/export-transcript-to-srt.html",
+      "/fr/blog/summarize-long-youtube-videos.html"
+    ],
+    "untrackedStoreLink": [
+      "/blog/transcribe-udemy-coursera-courses.html",
+      "/blog/transcribe-microsoft-teams-web.html",
+      "/blog/summarize-long-youtube-videos.html",
+      "/ja/blog/summarize-long-youtube-videos.html",
+      "/de/blog/summarize-long-youtube-videos.html",
+      "/fr/blog/summarize-long-youtube-videos.html"
+    ],
+    "unreachableFromHome": [
+      "/es/",
+      "/es/use-cases/youtube-transcript-generator.html",
+      "/es/blog/live-captions-translation.html",
+      "/es/blog/transcribe-google-meet-without-bot.html",
+      "/zh-hant/",
+      "/zh-hant/use-cases/youtube-transcript-generator.html",
+      "/zh-hant/blog/live-captions-translation.html",
+      "/zh-hant/blog/transcribe-google-meet-without-bot.html",
+      "/ja/blog/export-transcript-to-srt.html",
+      "/ja/blog/summarize-long-youtube-videos.html",
+      "/de/blog/export-transcript-to-srt.html",
+      "/de/blog/summarize-long-youtube-videos.html",
+      "/fr/blog/export-transcript-to-srt.html",
+      "/fr/blog/summarize-long-youtube-videos.html"
+    ],
+    "noIncomingLinks": [
+      "/es/",
+      "/zh-hant/",
+      "/ja/blog/export-transcript-to-srt.html",
+      "/ja/blog/summarize-long-youtube-videos.html",
+      "/de/blog/export-transcript-to-srt.html",
+      "/de/blog/summarize-long-youtube-videos.html",
+      "/fr/blog/export-transcript-to-srt.html",
+      "/fr/blog/summarize-long-youtube-videos.html"
+    ],
+    "missingSelfAlternate": [
+      "/ja/blog/export-transcript-to-srt.html",
+      "/ja/blog/summarize-long-youtube-videos.html",
+      "/de/blog/export-transcript-to-srt.html",
+      "/de/blog/summarize-long-youtube-videos.html",
+      "/fr/blog/export-transcript-to-srt.html",
+      "/fr/blog/summarize-long-youtube-videos.html"
+    ]
+  }
+}
