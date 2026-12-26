@@ -1,4 +1,6 @@
 ---
+import BrandMark from '../components/BrandMark.astro';
+
 interface Props {
   title: string;
 }
@@ -12,13 +14,13 @@ interface Props {
     <meta name="referrer" content="no-referrer" />
     <title>{Astro.props.title} | Audicap</title>
     <link rel="icon" href="/favicon.png" />
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/style.css?v=blue-a" />
   </head>
   <body class="home-page">
     <div class="page">
       <nav aria-label="Audicap">
         <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <BrandMark />
           <span class="brand-name">Audicap</span>
         </a>
         <a href="/privacy.html">Privacy</a>

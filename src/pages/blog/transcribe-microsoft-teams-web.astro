@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout 
   title="How to Transcribe Microsoft Teams Web Without a Bot | Audicap"
-  description="Learn how to transcribe Microsoft Teams meetings using Chrome tab audio capture, bypassing restrictive enterprise bot policies."
+  description="Learn how to transcribe Microsoft Teams meetings using Chrome tab audio capture, with an optional microphone."
   canonical="https://audicap.work/blog/transcribe-microsoft-teams-web.html"
   hreflangs={[{'lang': 'en', 'url': 'https://audicap.work/blog/transcribe-microsoft-teams-web.html'}, {'lang': 'x-default', 'url': 'https://audicap.work/blog/transcribe-microsoft-teams-web.html'}]}
 >
@@ -25,27 +25,27 @@ import Layout from '../../layouts/Layout.astro';
   </Fragment>
 
   
-<section class="article-hero"><div class="container"><span class="eyebrow">Enterprise guide</span><h1>How to Transcribe Microsoft Teams Web Without a Bot</h1><p>Working in a strict corporate environment where AI bots are banned? Here is how to get private meeting notes using Chrome tab capture.</p><div class="article-meta"><span>Updated June 28, 2026</span><span>5 minute read</span></div></div></section>
+<section class="article-hero"><div class="container"><span class="eyebrow">Enterprise guide</span><h1>How to Transcribe Microsoft Teams Web Without a Bot</h1><p>Capture a Teams call in Chrome and include your own voice with Tab + Mic.</p><div class="article-meta"><span>Updated June 28, 2026</span><span>5 minute read</span></div></div></section>
 <section class="article-layout"><div class="container article-shell">
 <article class="article-body">
 <div class="quick-answer">
-<p><strong>Can I transcribe MS Teams without a bot?</strong> Yes, but only if you use the web browser version of Teams. By opening Microsoft Teams in Google Chrome instead of the desktop app, you can use a Chrome extension like Audicap to capture the tab's audio. This allows you to generate private, local transcripts without inviting a bot to the calendar invite.</p>
+<p><strong>Can I transcribe Teams without a bot?</strong> Yes. Open Teams in Chrome and select the meeting tab. Audicap streams audio to a speech recognition service and syncs transcripts to your account.</p>
 </div>
 <h2>The Enterprise Bot Problem</h2>
 <p>Microsoft Teams is the standard for enterprise communication. However, many IT departments have strict security policies that actively block third-party AI meeting bots (like Otter or Fireflies) from joining internal calls. Additionally, they often restrict users from installing unapproved desktop applications.</p>
 <p>If you rely on transcripts for action items or accessibility, this leaves you without a good solution.</p>
-<h2>The Chrome Web App Workaround</h2>
-<p>The solution is to bypass the desktop environment entirely. Microsoft allows you to join Teams meetings directly from a web browser. By doing this, the meeting audio routes through Chrome, which means you can capture it locally.</p>
+<h2>Using Teams in Chrome</h2>
+<p>Join the meeting in Chrome so Audicap can capture the tab audio. Audio from the desktop app is outside the selected tab.</p>
 <ol class="step-by-step-list">
 <li><strong>Do not open the Teams Desktop App.</strong> When you click a meeting link, choose "Continue on this browser" instead.</li>
 <li><strong>Join via Google Chrome.</strong> Ensure you are using Chrome, as it supports the necessary <code>tabCapture</code> API.</li>
 <li><strong>Click the Audicap Extension.</strong> Open the Audicap panel from your Chrome toolbar.</li>
-<li><strong>Record the Tab.</strong> Start the transcription. Audicap will listen to the incoming audio from the Teams tab and convert it to text in real-time.</li>
+<li><strong>Choose your audio.</strong> Select Mic Off for tab audio alone or Tab + Mic to include your voice. Click Start Recording.</li>
 </ol>
-<p>Because Audicap is a browser extension and does not join the meeting as a participant, it flies under the radar of enterprise bot blockers, allowing you to take private notes seamlessly.</p>
+<p>Check your organization’s transcription policy and get any required consent before recording.</p>
 <div class="article-callout">
 <h3>Bot-free Transcription</h3>
-<p>Get private meeting notes without fighting with IT restrictions. Try Audicap today.</p>
+<p>Review the transcript and turn your call into meeting notes with action items.</p>
 <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo">Add Audicap to Chrome</a>
 </div>
 </article>

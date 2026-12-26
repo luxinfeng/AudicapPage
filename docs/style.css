@@ -51,6 +51,9 @@ header .container {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 1.5rem;
   font-weight: 800;
   text-decoration: none;
@@ -1674,28 +1677,11 @@ footer a:hover {
   text-decoration: none;
 }
 
-.home-page .brand-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  width: 37px;
-  height: 37px;
-  border: 1px solid var(--home-ink);
-  background: var(--home-ink);
-}
-
-.home-page .brand-mark i {
+.brand-mark {
   display: block;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--home-teal-bright);
+  flex-shrink: 0;
+  border-radius: 22%;
 }
-
-.home-page .brand-mark i:nth-child(1) { height: 9px; }
-.home-page .brand-mark i:nth-child(2) { height: 19px; }
-.home-page .brand-mark i:nth-child(3) { height: 14px; }
-.home-page .brand-mark i:nth-child(4) { height: 23px; }
 
 .home-page .brand-name {
   display: flex;
@@ -2946,7 +2932,6 @@ footer a:hover {
 
 .home-page .footer-brand .brand-name { color: #fff; }
 .home-page .footer-brand .brand-name small { color: rgba(255, 255, 255, 0.45); }
-.home-page .footer-brand .brand-mark { border-color: rgba(255, 255, 255, 0.4); }
 
 .home-page .footer-brand p {
   max-width: 260px;

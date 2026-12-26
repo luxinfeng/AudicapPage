@@ -1,4 +1,5 @@
 ---
+import BrandMark from '../components/BrandMark.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -12,19 +13,9 @@ import Layout from '../layouts/Layout.astro';
   
 <div>
 <div class="og-image" id="og-image">
-<div class="content">
-<div class="logo">
-<span class="logo-icon">🎧</span>Audicap
-        </div>
-<div class="tagline">Real-time Audio Transcription</div>
-<div class="features">
-<span class="feature">🌍 Multi-language</span>
-<span class="divider"></span>
-<span class="feature">🌐 Real-time Translation</span>
-<span class="divider"></span>
-<span class="feature">✨ AI Summary</span>
-</div>
-</div>
+  <img class="ocean" src="/og-ocean.svg" alt="" width="1200" height="480" />
+  <div class="wordmark"><BrandMark />Audicap</div>
+  <div class="tagline">Live captions.<br />Searchable<br />transcripts.<br /><em>Smarter notes.</em></div>
 </div>
 <div class="instructions">
 <h3>如何保存为 PNG：</h3>
@@ -43,3 +34,47 @@ import Layout from '../layouts/Layout.astro';
 </div>
 
 </Layout>
+
+<style>
+  .og-image {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    background: #def2f1;
+    color: #092f46;
+    font-family: "Avenir Next", system-ui, sans-serif;
+    text-align: left;
+  }
+  .ocean {
+    position: absolute;
+    inset: auto 0 0;
+    mask-image: linear-gradient(transparent, black 30px);
+  }
+  .wordmark {
+    position: absolute;
+    left: 58px;
+    top: 46px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 46px;
+    letter-spacing: -2.4px;
+    line-height: 1;
+    font-weight: 700;
+  }
+  .wordmark :global(.brand-mark) { width: 58px; height: 58px; }
+  .tagline {
+    position: absolute;
+    top: 133px;
+    left: 60px;
+    font-size: 68px;
+    line-height: 0.99;
+    font-weight: 700;
+    letter-spacing: -3.6px;
+  }
+  .tagline em {
+    font: italic 68px/1.15 Georgia, serif;
+    color: #006f75;
+    letter-spacing: -3px;
+  }
+</style>

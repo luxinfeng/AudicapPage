@@ -1,4 +1,6 @@
 ---
+import BrandMark from '../components/BrandMark.astro';
+
 interface Props {
   title: string;
   description: string;
@@ -40,6 +42,7 @@ const bodyClasses = {
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:image" content="https://audicap.work/og-share.png">
+  <meta property="og:image:alt" content="Audicap. Live captions. Searchable transcripts. Smarter notes.">
   <meta property="og:site_name" content="Audicap">
 
   <!-- Twitter Card -->
@@ -50,7 +53,7 @@ const bodyClasses = {
 
   <slot name="head" />
 
-  <link rel="stylesheet" href={variant === 'home' ? '/style.css?v=lecture-demo-2' : '/style.css'}>
+  <link rel="stylesheet" href="/style.css?v=blue-a">
   <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png">
@@ -60,8 +63,8 @@ const bodyClasses = {
     <header class="site-header" role="banner">
       <div class="container header-inner">
         <a href="/" class="brand" aria-label="Audicap home">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="brand-name">Audicap<small>Learning capture</small></span>
+          <BrandMark />
+          <span class="brand-name">Audicap<small>Captions & notes</small></span>
         </a>
         <nav class="primary-nav" aria-label="Main navigation">
           <a href="/#workflow">How it works</a>
@@ -75,7 +78,7 @@ const bodyClasses = {
   ) : (
     <header>
       <div class="container">
-        <a href="/" class="logo">🎧 Audicap</a>
+        <a href="/" class="logo"><BrandMark />Audicap</a>
         <nav aria-label="Main navigation">
           <a href="/">Home</a>
           <a href="/use-cases/">For Learners</a>
@@ -93,7 +96,7 @@ const bodyClasses = {
   {usesProfessionalShell ? (
     <footer class="site-footer" role="contentinfo">
       <div class="container footer-layout">
-        <div class="footer-brand"><a href="/" class="brand" aria-label="Audicap home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">Audicap<small>Learning capture</small></span></a><p>Live transcription for professional learning in Chrome.</p></div>
+        <div class="footer-brand"><a href="/" class="brand" aria-label="Audicap home"><BrandMark /><span class="brand-name">Audicap<small>Captions & notes</small></span></a><p>Live captions. Searchable transcripts. Smarter notes.</p></div>
         <div class="footer-column"><strong>Product</strong><a href="/#product">Overview</a><a href="/#workflow">How it works</a><a href="/#pricing">Pricing</a><a href="/use-cases/">Use cases</a></div>
         <div class="footer-column"><strong>Resources</strong><a href="/blog/">Guides</a><a href="/alternatives/">Alternatives</a><a href="/use-cases/professional-learning.html">Professional learning</a><a href="mailto:support@audicap.work">Contact</a></div>
         <div class="footer-column"><strong>Company</strong><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refund.html">Refund policy</a></div>

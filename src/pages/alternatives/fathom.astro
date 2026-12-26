@@ -55,14 +55,14 @@ import Layout from '../../layouts/Layout.astro';
 <div class="container article-shell">
 <article class="article-body">
 <div class="quick-answer">
-<p><strong>What is the best alternative to Fathom for private notes?</strong> If you want to transcribe a Google Meet or Zoom Web call without installing a desktop app or inviting an AI Notetaker bot, Audicap is the ideal alternative. It operates strictly within your Chrome browser, capturing only the tab's audio, ensuring your meeting roster stays clean and your notes remain 100% private.</p>
+<p><strong>Can I take meeting notes without adding a bot?</strong> Audicap captures audio from your Chrome tab without joining as a participant. You can include your microphone and choose whether to share the transcript.</p>
 </div>
 <h2>The tradeoff between automation and privacy</h2>
 <p>Fathom has grown rapidly because it provides excellent AI meeting summaries for free, integrating deeply into Zoom, Google Meet, and Microsoft Teams. However, this deep integration requires a tradeoff in privacy.</p>
 <p>To use Fathom, you often need to install a desktop application that monitors your calls, grant extensive calendar permissions, or allow an AI bot to visibly join the meeting room. For many users—especially those in healthcare, legal consulting, or freelance journalism—these requirements are dealbreakers.</p>
 <h2>Audicap: The Browser-Native Approach</h2>
 <p>Audicap is fundamentally different. It is a lightweight Chrome extension, not a desktop app.</p>
-<p>It uses Chrome's native <code>tabCapture</code> API to listen only to the audio playing inside a specific browser tab. It does not monitor your entire computer system, it does not join the meeting as a guest, and it does not automatically upload your recordings to a shared workspace.</p>
+<p>Chrome’s <code>tabCapture</code> API captures audio from the selected tab. Choose Tab + Mic to include your voice. Audicap streams audio to a speech recognition service and syncs transcripts to your account.</p>
 <div class="table-responsive">
 <table class="comparison-table">
 <thead>
@@ -80,7 +80,7 @@ import Layout from '../../layouts/Layout.astro';
 </tr>
 <tr>
 <td><strong>Meeting Visibility</strong></td>
-<td><strong>Invisible.</strong> Runs locally in browser.</td>
+<td>No extra participant. Audio is processed in the cloud.</td>
 <td>Visible bot / App integration required.</td>
 </tr>
 <tr>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const creditCosts = 'Transcription costs 1 credit per minute, rounded up. Live translation is included. Generating or regenerating a summary costs 3 credits. Each follow-up question costs 1 credit.';
 const youtubeId = import.meta.env.PUBLIC_DEMO_YOUTUBE_ID?.trim() ?? 'abXmt1JNDSQ';
 if (youtubeId && !/^[A-Za-z0-9_-]{11}$/.test(youtubeId)) {
   throw new Error('PUBLIC_DEMO_YOUTUBE_ID must be an 11-character YouTube video ID.');
@@ -9,8 +10,8 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=62d49344';
 
 <Layout 
   variant="home"
-  title="Live Transcription for Online Courses & Professional Training | Audicap"
-  description="Turn online course and professional training audio in Chrome into live transcripts you can revisit, summarize, and export. No downloads or uploads. Free to start."
+  title="Live Captions & Transcription for Courses and Meetings | Audicap"
+  description="Follow courses and meetings in Chrome with bilingual live captions. Search transcripts, generate study or meeting notes, and export subtitles. Start free."
   canonical="https://audicap.work/"
   hreflangs={[
     { lang: 'en', url: 'https://audicap.work/' },
@@ -26,7 +27,7 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=62d49344';
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Audicap",
-        "description": "Chrome extension for turning online courses and professional training audio into live transcripts learners can revisit, summarize, and export.",
+        "description": "Chrome extension for live bilingual captions, searchable transcripts, and AI notes for courses and meetings.",
         "url": "https://audicap.work",
         "applicationCategory": "BrowserExtension",
         "operatingSystem": "Chrome",
@@ -74,9 +75,9 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=62d49344';
   <section id="product" class="hero">
     <div class="container hero-layout">
       <div class="hero-copy">
-        <div class="hero-eyebrow"><span></span>Live transcription for professional learning</div>
-        <h1>Turn online courses into transcripts you can actually use.</h1>
-        <p class="hero-lede">Audicap captures course and training audio playing in Chrome, turns it into a live transcript, and keeps it ready for notes, review, and export.</p>
+        <div class="hero-eyebrow"><span></span>For courses and meetings in Chrome</div>
+        <h1>Live captions.<br />Searchable transcripts.<br />Smarter notes.</h1>
+        <p class="hero-lede">Follow a lecture or meeting with bilingual captions. Search the transcript later, turn a lesson into a study guide, or pull action items from a call.</p>
         <div class="hero-actions">
           <a href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=home_professional_learning" class="btn btn-primary">Add to Chrome — free <span aria-hidden="true">→</span></a>
           <a href={youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : '#lecture-demo'} class="text-link" id="watch-demo">Watch 30-second demo <span aria-hidden="true">↓</span></a>
@@ -87,8 +88,8 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=62d49344';
           <li>No meeting bot</li>
         </ul>
         <div class="hero-platforms">
-          <span>Works with learning in regular Chrome tabs</span>
-          <div><b>Coursera</b><b>Udemy</b><b>Canvas</b><b>edX</b><b>Training portals</b></div>
+          <span>Works in regular Chrome tabs</span>
+          <div><b>Coursera</b><b>Udemy</b><b>Canvas</b><b>Google Meet</b><b>Zoom Web</b></div>
         </div>
       </div>
 
@@ -123,7 +124,8 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=62d49344';
       cover.hidden = false;
       const playDemo = (event: Event) => {
         cover.hidden = true;
-        const youtubeId = player.dataset.youtubeId;
+        const creditCosts = 'Transcription costs 1 credit per minute, rounded up. Live translation is included. Generating or regenerating a summary costs 3 credits. Each follow-up question costs 1 credit.';
+const youtubeId = player.dataset.youtubeId;
         if (youtubeId) {
           event.preventDefault();
           let frame = player.querySelector('iframe');
@@ -235,36 +237,36 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=62d49344';
   <section id="pricing" class="pricing">
     <div class="container">
       <div class="section-heading split pricing-heading">
-        <div><span class="section-label">Simple pricing</span><h2>Buy learning time.<br />Not another subscription.</h2></div>
-        <div class="free-start"><strong>30 minutes free</strong><p>Start without a card. Install Audicap and use the free minutes on a real lesson.</p></div>
+        <div><span class="section-label">Simple pricing</span><h2>Pay as you go.<br />No subscription.</h2></div>
+        <div class="free-start"><strong>30 free credits</strong><p>Enough for 30 minutes of transcription. Use within 30 days of signup. No card required.</p></div>
       </div>
-      <p class="pricing-subtitle">1 credit = 1 minute of real-time transcription. Purchased credits are valid for 365 days (1 year).</p>
+      <p class="pricing-subtitle">{creditCosts} Purchased credits last 365 days.</p>
       <div class="credits-grid">
         <article class="credit-card">
           <div class="plan-name"><span>Starter</span><small>For one short course</small></div>
-          <div class="credit-amount">100 <small>minutes</small></div>
+          <div class="credit-amount">100 <small>credits</small></div>
           <div class="credit-price">$2.99</div>
-          <div class="credit-unit">$0.0299 per minute</div>
+          <div class="credit-unit">$0.0299 per credit</div>
           <a href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=pricing_starter" class="plan-link">Get Audicap <span>→</span></a>
         </article>
         <article class="credit-card featured">
           <span class="pricing-badge">Most selected</span>
           <div class="plan-name"><span>Standard</span><small>For an active course</small></div>
-          <div class="credit-amount">500 <small>minutes</small></div>
+          <div class="credit-amount">500 <small>credits</small></div>
           <div class="credit-price">$9.99</div>
-          <div class="credit-unit">$0.0200 per minute · Save 33%</div>
+          <div class="credit-unit">$0.0200 per credit · Save 33%</div>
           <a href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=pricing_standard" class="plan-link">Get Audicap <span>→</span></a>
         </article>
         <article class="credit-card">
           <div class="plan-name"><span>Pro</span><small>For ongoing training</small></div>
-          <div class="credit-amount">1,400 <small>minutes</small></div>
+          <div class="credit-amount">1,400 <small>credits</small></div>
           <div class="credit-price">$19.99</div>
           <div class="credit-unit">Includes 200 bonus · Save 52%</div>
           <a href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=pricing_pro" class="plan-link">Get Audicap <span>→</span></a>
         </article>
         <article class="credit-card">
           <div class="plan-name"><span>Ultimate</span><small>For intensive learning</small></div>
-          <div class="credit-amount">3,600 <small>minutes</small></div>
+          <div class="credit-amount">3,600 <small>credits</small></div>
           <div class="credit-price">$39.99</div>
           <div class="credit-unit">Includes 600 bonus · Save 63%</div>
           <a href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=pricing_ultimate" class="plan-link">Get Audicap <span>→</span></a>
@@ -279,20 +281,20 @@ const demoFile = '/demo/audicap-lecture-demo.mp4?v=62d49344';
 
   <section class="faq-section">
     <div class="container faq-layout">
-      <div><span class="section-label">Questions</span><h2>Before your first lesson.</h2><p class="faq-intro">Need a policy detail? Read our <a href="/privacy.html">privacy policy</a>, <a href="/terms.html">terms</a>, or <a href="/refund.html">refund policy</a>.</p></div>
+      <div><span class="section-label">Questions</span><h2>Before you record.</h2><p class="faq-intro">Need a policy detail? Read our <a href="/privacy.html">privacy policy</a>, <a href="/terms.html">terms</a>, or <a href="/refund.html">refund policy</a>.</p></div>
       <div class="faq-list">
         <details><summary>Does Audicap replace the course player?</summary><p>No. Keep the original course open and playing in Chrome. Audicap captures the tab audio you choose and displays the transcript alongside your learning workflow.</p></details>
-        <details><summary>Do I need to download or upload the course video?</summary><p>No video download or file upload is required. Start Audicap while the lesson plays in a regular Chrome tab.</p></details>
-        <details><summary>Is Audicap a meeting bot?</summary><p>No. Audicap does not join a class or call as another participant. It works from the Chrome tab you select.</p></details>
-        <details><summary>How does pricing work?</summary><p>One credit equals one minute of real-time transcription. New accounts receive 30 free minutes (valid 30 days), and purchased credits remain valid for 365 days (1 year).</p></details>
+        <details><summary>Do I need to download or upload the course video?</summary><p>No video download or file upload is required. Audicap streams audio to a speech recognition service and syncs transcripts to your account.</p></details>
+        <details><summary>Is Audicap a meeting bot?</summary><p>No. Audicap does not join a class or call as another participant. It captures audio from the Chrome tab you select. Choose Tab + Mic to include your voice.</p></details>
+        <details><summary>How does pricing work?</summary><p>{creditCosts} Your 30 free signup credits last 30 days. Purchased credits last 365 days. See our <a href="/refund.html">refund policy</a>.</p></details>
       </div>
     </div>
   </section>
 
   <section class="final-cta">
     <div class="container final-cta-inner">
-      <div><span class="section-label light">Ready when the lesson starts</span><h2>Keep the part you would otherwise replay.</h2></div>
-      <div><p>Install Audicap, open a real course, and use the first 30 minutes free.</p><a href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=home_final_cta" class="btn btn-primary">Add Audicap to Chrome <span>→</span></a></div>
+      <div><span class="section-label light">Ready when you are</span><h2>Keep the part you would otherwise replay.</h2></div>
+      <div><p>Sign in with Google for 30 free credits. Try them on a lecture or meeting.</p><a href="https://chromewebstore.google.com/detail/audicap/cfalkkjbhiohkomajlelefmllnoniloo?utm_source=audicap_website&amp;utm_medium=seo&amp;utm_campaign=home_final_cta" class="btn btn-primary">Add Audicap to Chrome <span>→</span></a></div>
     </div>
   </section>
 </Layout>
