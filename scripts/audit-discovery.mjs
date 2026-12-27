@@ -15,7 +15,7 @@ function report(key, path) {
 }
 for (const path of urls) {
   const html = read(path.endsWith('/') ? path + 'index.html' : path);
-  const locale = path.match(/^\/(es|de|fr|ja|zh-hant)\//)?.[1] ?? 'en';
+  const locale = path.match(/^\/(es|pt|de|fr|ja|zh-hant)\//)?.[1] ?? 'en';
   if (html.match(/<html[^>]* lang="([^"]+)"/i)?.[1].toLowerCase() !== locale) report('wrongLanguage', path);
   const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)];
   languages.set(path, Object.fromEntries(alternates.map(([,lang,url])=>[lang.toLowerCase(),new URL(url).pathname])));

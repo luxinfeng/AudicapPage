@@ -1,0 +1,56 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { installLink } from '../../../discovery';
+---
+
+<Layout
+  title="Como transcrever cursos e vídeos no Chrome sem baixar arquivos | Audicap"
+  description="Transcreva cursos online fechados (Curseduca, Kiwify, Canvas, Moodle, Whop) e treinamentos direto da aba do Chrome, sem baixar o vídeo e sem precisar de legenda pronta."
+  canonical="https://audicap.work/pt/blog/transcribe-video-without-downloading.html"
+  hreflangs={[
+    { lang: 'en', url: 'https://audicap.work/blog/transcribe-video-without-downloading.html' },
+    { lang: 'es', url: 'https://audicap.work/es/blog/transcribe-video-without-downloading.html' },
+    { lang: 'pt', url: 'https://audicap.work/pt/blog/transcribe-video-without-downloading.html' },
+    { lang: 'x-default', url: 'https://audicap.work/blog/transcribe-video-without-downloading.html' }
+  ]}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Como transcrever cursos e vídeos no Chrome sem baixar arquivos","description":"Como transcrever aulas em plataformas com login diretamente do áudio da aba do Chrome sem baixar arquivos.","inLanguage":"pt","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"Audicap"},"publisher":{"@type":"Organization","name":"Audicap"},"mainEntityOfPage":"https://audicap.work/pt/blog/transcribe-video-without-downloading.html"}
+  </script>
+    <script is:inline type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Funciona em plataformas fechadas como Curseduca, Kiwify, Canvas ou áreas de membros?","acceptedAnswer":{"@type":"Answer","text":"Sim, desde que o vídeo toque em uma aba comum do Chrome para desktop e você tenha permissão para transcrever o conteúdo. Como o Audicap captura o áudio da aba, ele não precisa de link público nem de download do vídeo."}},{"@type":"Question","name":"Preciso pagar assinatura mensal?","acceptedAnswer":{"@type":"Answer","text":"Não. Contas novas recebem 30 créditos grátis (válidos por 30 dias) para testar. Depois, você compra pacotes avulsos a partir de US$ 2,99 por 100 créditos, válidos por 365 dias e sem renovação automática."}}]}
+  </script>
+  </Fragment>
+
+<section class="article-hero"><div class="container"><span class="eyebrow">Cursos e treinamentos</span><h1>Como transcrever cursos e vídeos no Chrome sem baixar arquivos</h1><p>Se a aula toca em uma área de membros com login e não oferece transcrição nem legenda, o Audicap transforma o áudio da aba do Chrome em texto pesquisável enquanto você assiste.</p><div class="article-meta"><span>Atualizado em 27 de dezembro de 2026</span><span>Leitura de 5 minutos</span></div></div></section>
+<section class="article-layout"><div class="container article-shell"><article class="article-body">
+<h2>Por que ferramentas de link não funcionam em cursos fechados</h2>
+<p>A maioria das ferramentas de transcrição pede uma URL pública do YouTube ou o upload manual de um arquivo MP4/MP3. Quando você está estudando em plataformas fechadas como Curseduca, Kiwify, Canvas, Moodle, Whop ou portais corporativos de certificação, o vídeo fica protegido atrás do seu login e muitas vezes não pode ser baixado.</p>
+<p>O Audicap resolve isso capturando diretamente o áudio da aba autorizada no Chrome enquanto a aula reproduz. Se o player do curso já tiver uma transcrição confiável, comece por ela; quando não houver, o áudio da aba gera um registro completo sem sair da aula.</p>
+<h2>Passo a passo em 1 minuto</h2>
+<ol>
+  <li>Abra a aula no Google Chrome para computador e confirme em qual aba o som está tocando.</li>
+  <li>Clique no ícone do <strong>Audicap</strong> na barra do Chrome nessa mesma aba e entre com sua conta Google.</li>
+  <li>Deixe o microfone desligado (<strong>Mic Off</strong>) para capturar apenas o áudio da aula. Se o curso tiver siglas ou termos técnicos específicos, adicione até 50 palavras no <strong>Custom Glossary</strong>.</li>
+  <li>Clique em <strong>Start Recording</strong> e dê play na aula. Confira no medidor de som se o áudio foi detectado e acompanhe a primeira frase aparecer no painel lateral.</li>
+  <li>Ao terminar, clique em <strong>Stop Recording</strong>. Abra <strong>History</strong> para pesquisar qualquer termo mencionado, copiar o texto ou exportar em TXT, Markdown, SRT ou CSV para Anki.</li>
+</ol>
+<h2>Quando a transcrição fica em branco: checagem rápida</h2>
+<ul>
+  <li><strong>Sem sinal no medidor de áudio:</strong> confirme que o som está tocando na aba selecionada e não em outra aba ou aplicativo externo.</li>
+  <li><strong>Vídeo local (<code>file://</code>):</strong> o Chrome bloqueia abas de arquivos locais por padrão; ative “Permitir acesso aos URLs de arquivo” nos detalhes da extensão em <code>chrome://extensions</code> ou abra o curso em uma aba web comum.</li>
+  <li><strong>Players com restrição:</strong> alguns players com DRM impedem a captura de áudio pelo navegador. Faça sempre um teste curto de 1 minuto antes de gravar uma aula longa.</li>
+</ul>
+<h2>Quanto custa e como funciona a privacidade</h2>
+<p>A transcrição consome <strong>1 crédito por minuto</strong> (arredondado para cima por gravação) e já inclui a tradução ao vivo. Uma aula de 18 minutos e 20 segundos usa 19 créditos. Gerar um resumo de estudo opcional custa 3 créditos e cada pergunta complementar custa 1 crédito.</p>
+<p>Contas novas ganham <strong>30 créditos grátis</strong> (validade de 30 dias, sem cartão). Pacotes comprados começam em <strong>US$ 2,99 por 100 créditos</strong> e duram <strong>365 dias</strong>, sem assinatura mensal. O áudio é enviado para processamento de reconhecimento de fala e a transcrição fica sincronizada na sua conta — grave apenas conteúdos que você tem permissão para usar.</p>
+<div class="article-callout"><h3>Teste na sua próxima aula</h3><p>Ganhe 30 minutos grátis ao entrar com o Google e verifique em 1 minuto como funciona na sua plataforma de curso.</p><a class="btn btn-primary" href={installLink('pt_video_no_download')}>Adicionar Audicap ao Chrome</a></div>
+<h2>Perguntas frequentes</h2>
+<div class="faq-list">
+  <details><summary>Preciso assistir a aula inteira para transcrever?</summary><p>Sim, porque o Audicap captura o áudio enquanto ele é reproduzido. Se você só precisa de uma explicação específica, avance até aquele trecho antes de clicar em Start Recording.</p></details>
+  <details><summary>Funciona para aulas em inglês traduzidas para português ao vivo?</summary><p>Sim. Ative a opção de tradução no painel ao vivo e escolha Português para ler o original e a tradução juntos, inclusive na janela flutuante.</p></details>
+</div>
+</article><aside class="article-sidebar"><h2>Relacionado</h2><a href="/pt/">Todos os guias em português</a><a href="/pt/blog/live-captions-translation.html">Legendas bilíngues ao vivo</a><a href="/blog/transcribe-video-without-downloading.html">English version</a><a href="/es/blog/transcribe-video-without-downloading.html">Versión en español</a></aside></div></section>
+
+</Layout>

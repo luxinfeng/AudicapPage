@@ -10,7 +10,7 @@ export function installLink(campaign: string) {
 }
 
 export const languageNames: Record<string,string> = {
-  en: 'English', es: 'Español', 'zh-Hant': '繁體中文', fr: 'Français', de: 'Deutsch', ja: '日本語'
+  en: 'English', es: 'Español', pt: 'Português', 'zh-Hant': '繁體中文', fr: 'Français', de: 'Deutsch', ja: '日本語'
 };
 
 // All listed versions of the same guide must link to one another.

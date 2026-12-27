@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { installLink } from '../../discovery';
+---
+
+<Layout
+  title="Audicap em português - Legendas ao vivo e transcrição no Chrome"
+  description="Transcreva cursos online fechados, treinamentos, aulas sem legenda e vídeos diretamente de uma aba do Chrome com legendas bilíngues ao vivo e histórico pesquisável."
+  canonical="https://audicap.work/pt/"
+  hreflangs={[
+    { lang: 'pt', url: 'https://audicap.work/pt/' },
+    { lang: 'en', url: 'https://audicap.work/' },
+    { lang: 'es', url: 'https://audicap.work/es/' },
+    { lang: 'zh-Hant', url: 'https://audicap.work/zh-hant/' },
+    { lang: 'x-default', url: 'https://audicap.work/' }
+  ]}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CollectionPage","name":"Audicap em português","url":"https://audicap.work/pt/","inLanguage":"pt","description":"Guias em português para transcrever cursos privados, gerar legendas bilíngues ao vivo e pesquisar transcrições no Chrome.","isPartOf":{"@type":"WebSite","name":"Audicap","url":"https://audicap.work/"}}
+  </script>
+  </Fragment>
+
+<section class="resource-hero"><div class="container"><span class="eyebrow">Guias em português</span><h1>Legendas ao vivo e transcrição em qualquer aba do Chrome</h1><p>Acompanhe cursos online com login, plataformas de membros (Curseduca, Kiwify, Canvas, Moodle, Whop), treinamentos e vídeos sem legenda com transcrição pesquisável, tradução ao vivo e pagamento por uso.</p></div></section>
+<section class="resource-grid"><div class="container"><div class="content-card-grid">
+<a class="content-card" href="/pt/blog/transcribe-video-without-downloading.html"><span>Cursos privados</span><h3>Como transcrever cursos e vídeos sem baixar arquivos</h3><p>Capture o áudio de aulas fechadas com login no Chrome sem precisar de link público, download ou legenda pronta.</p></a>
+<a class="content-card" href="/pt/blog/live-captions-translation.html"><span>Legendas bilíngues</span><h3>Legendas bilíngues ao vivo para vídeos sem legenda</h3><p>Veja o idioma original e a tradução lado a lado em uma janela flutuante enquanto assiste aulas, webinars ou vídeos no Chrome.</p></a>
+<a class="content-card" href="/use-cases/professional-learning.html"><span>Estudo e revisão</span><h3>Fluxo para cursos e treinamentos (EN)</h3><p>Veja como buscar termos técnicos no histórico, usar glossário personalizado e exportar TXT, Markdown, SRT ou Anki.</p></a>
+</div></div></section>
+<section class="cta"><div class="container"><h2>Comece com 30 minutos grátis</h2><p>Entre com o Google para testar sem cartão de crédito. Pacotes avulsos a partir de US$ 2,99 com validade de 365 dias e sem assinatura mensal.</p><a class="btn btn-primary" href={installLink('pt_index')}>Adicionar ao Chrome</a></div></section>
+
+</Layout>
